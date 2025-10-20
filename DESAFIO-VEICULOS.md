@@ -156,6 +156,31 @@ Content-Type: application/json
 2. Confira se o arquivo JSON está no formato correto
 3. Use `console.log()` para debugar
 
+## 📋 **Especificação Completa dos Endpoints**
+
+### 🔐 **Autenticação**
+| Método | Endpoint | Descrição | Autenticado |
+|--------|----------|-----------|-------------|
+| POST | `/auth/login` | Fazer login | ✅ |
+| POST | `/auth/logout` | Logout (invalidar token) | ✅ |
+
+### 👤 **Usuários**
+| Método | Endpoint | Descrição | Autenticado |
+|--------|----------|-----------|-------------|
+| GET | `/users` | Listar usuários (admin) | ✅ |
+| GET | `/users/:id` | Buscar usuário | ✅ |
+| PUT | `/users/:id` | Atualizar usuário | ✅ |
+| DELETE | `/users/:id` | Deletar usuário | ✅ |
+
+### 🚗 **Veículos**
+| Método | Endpoint | Descrição | Autenticado |
+|--------|----------|-----------|-------------|
+| GET | `/vehicles` | Listar veículos | ✅ |
+| GET | `/vehicles/:id` | Buscar veículo | ✅ |
+| POST | `/vehicles` | Criar veículo | ✅ |
+| PUT | `/vehicles/:id` | Atualizar veículo | ✅ |
+| DELETE | `/vehicles/:id` | Deletar veículo | ✅ |
+
 ## 🔒 DESAFIO EXTRA: Criptografia de Senhas com bcrypt
 
 ### **Depois que tudo estiver funcionando, implemente:**
@@ -192,33 +217,62 @@ export const comparePassword = async (password, hash) => {
 - **Padrão da indústria**: Toda aplicação real usa
 - **Aprendizado**: Conceito fundamental de segurança
 
+## 🛡️ CURIOSIDADE: Segurança Avançada (Opcional)
 
-**Boa sorte! 🚀**
+### **Para os curiosos que querem aprender mais sobre segurança:**
 
-### ✅ **Recursos **
+Depois de implementar tudo, que tal explorar esses pacotes de segurança?
 
-## 📋 **Especificação Completa dos Endpoints**
+#### **🚦 express-rate-limit** - Proteger contra ataques
+```bash
+npm install express-rate-limit
+```
 
-### 🔐 **Autenticação**
-| Método | Endpoint | Descrição | Autenticado |
-|--------|----------|-----------|-------------|
-| POST | `/auth/login` | Fazer login | ✅ |
-| POST | `/auth/logout` | Logout (invalidar token) | ✅ |
+**O que faz:**
+- Limita quantas requisições um IP pode fazer
+- Protege contra ataques de força bruta no login
+- Evita spam na API
 
-### 👤 **Usuários**
-| Método | Endpoint | Descrição | Autenticado |
-|--------|----------|-----------|-------------|
-| GET | `/users` | Listar usuários (admin) | ✅ |
-| GET | `/users/:id` | Buscar usuário | ✅ |
-| PUT | `/users/:id` | Atualizar usuário | ✅ |
-| DELETE | `/users/:id` | Deletar usuário | ✅ |
+**Exemplo básico:**
+```javascript
+import rateLimit from 'express-rate-limit';
 
-### 🚗 **Veículos**
-| Método | Endpoint | Descrição | Autenticado |
-|--------|----------|-----------|-------------|
-| GET | `/vehicles` | Listar veículos | ✅ |
-| GET | `/vehicles/:id` | Buscar veículo | ✅ |
-| POST | `/vehicles` | Criar veículo | ✅ |
-| PUT | `/vehicles/:id` | Atualizar veículo | ✅ |
-| DELETE | `/vehicles/:id` | Deletar veículo | ✅ |
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutos
+  max: 5, // máximo 5 tentativas de login
+  message: 'Muitas tentativas de login. Tente novamente em 15 minutos.'
+});
 
+// Usar na rota de login
+app.use('/auth/login', loginLimiter);
+```
+
+#### **🔒 helmet** - Headers de segurança
+```bash
+npm install helmet
+```
+
+**O que faz:**
+- Adiciona headers de segurança automaticamente
+- Protege contra ataques XSS, clickjacking, etc.
+- Uma linha de código = várias proteções
+
+**Exemplo básico:**
+```javascript
+import helmet from 'helmet';
+
+app.use(helmet()); // Uma linha protege sua API!
+```
+
+### **Por que isso é importante?**
+- **APIs reais** sempre usam essas proteções
+- **Rate limiting** é obrigatório em produção
+- **Headers de segurança** evitam vulnerabilidades comuns
+- **Empregadores** valorizam conhecimento de segurança
+
+### **Quer saber mais?**
+- [Express Rate Limit Docs](https://www.npmjs.com/package/express-rate-limit)
+- [Helmet.js Docs](https://helmetjs.github.io/)
+- [OWASP Security Headers](https://owasp.org/www-project-secure-headers/)
+
+*"Segurança não é opcional - é essencial!"* 🔐
