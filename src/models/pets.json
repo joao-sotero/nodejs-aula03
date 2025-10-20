@@ -1,0 +1,11 @@
+{
+  "nextId": 4,
+  "pets": [
+    {
+      "id": 1,
+      "name": "paulo",
+      "type": "banana",
+      "age": 1
+    }
+  ]
+}
