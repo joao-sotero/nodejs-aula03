@@ -1,0 +1,10 @@
+./node_modules
+./exemplos
+./.vscode
+./.gitignore
+./.env.exemplo
+./.env
+./nodemon.json
+./README.md
+./docker-compose.yml
+./DESAFIO-VEICULOS.md
